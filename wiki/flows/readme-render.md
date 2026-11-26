@@ -4,11 +4,11 @@ tags: [wiki, flow]
 ---
 ## Summary
 
-The public team rosters are rebuilt from Airtable on a schedule and whenever the README source changes. The generated files are committed back to the repository by the workflow.
+The public team rosters are rebuilt from Airtable on a schedule and whenever the README source or the rendering scripts change. The generated files are committed back to the repository by the workflow.
 
 ## Trigger
 
-A push to `main` touching [README.Rmd](https://github.com/ropensci/software-review/blob/main/README.Rmd) or the [workflow](https://github.com/ropensci/software-review/blob/main/.github/workflows/main.yml), or the daily cron schedule in that workflow.
+A push to `main` touching `README.Rmd`, `README.es.Rmd`, `scripts/**`, or the [workflow](https://github.com/ropensci/software-review/blob/main/.github/workflows/main.yml) itself, or the daily cron schedule in that workflow.
 
 ## Sequence diagram
 
@@ -32,7 +32,7 @@ sequenceDiagram
 
 1. The workflow checks out the repo, sets up pandoc and R dependencies, and passes Airtable credentials as secrets.
 2. `README.Rmd` sources the [Airtable scripts](../modules/airtable-scripts.md) in chunks with `results: 'asis'`, so their `cat()` output lands directly in the document.
-3. [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R) selects `reviewers-prod`, `editor-in-chief-rotation`, and `guest-editors`, then builds the editor, emeritus, guest, and reviewer sets.
+3. [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R) selects `reviewers-prod` and `editor-in-chief-rotation`, then derives the team, emeritus, guest, and reviewer sets from the `editor` and `reviews` fields.
 4. The workflow commits and pushes `README.md` and `README.es.md`; a no-change commit is tolerated.
 
 ## Failure modes

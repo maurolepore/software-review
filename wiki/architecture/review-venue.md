@@ -21,7 +21,7 @@ flowchart TD
 
 ## Key components
 
-- [Issue templates](https://github.com/ropensci/software-review/blob/main/.github/ISSUE_TEMPLATE/) — ten templates: standard, pre-submission, statistical-track, process feedback, and Spanish/Portuguese variants. They carry machine-readable variables such as `author1`, `repourl`, `submission-type`, `editor`, `reviewers-list`, `due-dates-list`, and `language` inside HTML comments.
+- [Issue templates](https://github.com/ropensci/software-review/blob/main/.github/ISSUE_TEMPLATE/) — nine issue forms: standard, pre-submission, statistical-track, process feedback, and translated variants. They carry machine-readable variables such as `author1`, `repourl`, `submission-type`, `editor`, `reviewers-list`, `due-dates-list`, and `language` inside HTML comments.
 - [Bot comment templates](https://github.com/ropensci/software-review/blob/main/.buffy/templates/) — the texts posted at key steps: welcome, good-practice checks, reminders, badges, and approval.
 - [README.Rmd](https://github.com/ropensci/software-review/blob/main/README.Rmd) — the public intro plus the generated team rosters described in [Airtable-backed roster](../architecture/airtable-roster.md).
 - [Editor, reviewer, and policy guides](https://github.com/ropensci/software-review/blob/main/) — prose pointers to the external dev guide; see [Contributor and policy documents](../modules/github-automation.md).

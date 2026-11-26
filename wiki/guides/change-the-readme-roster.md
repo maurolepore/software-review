@@ -8,8 +8,8 @@ Update the public Editor-in-Chief, editorial team, reviewer, or guest-editor lis
 
 ## Steps
 
-1. Edit the relevant Airtable table: `reviewers-prod` for editors and reviewers, `editor-in-chief-rotation` for the EiC period, or `guest-editors` for guest editors.
-2. Let the [render workflow](https://github.com/ropensci/software-review/blob/main/.github/workflows/main.yml) run on its daily schedule, or trigger it by pushing a change to [README.Rmd](https://github.com/ropensci/software-review/blob/main/README.Rmd) on `main`.
+1. Edit rows in Airtable's `reviewers-prod` table: the `editor` value controls team / emeritus / guest grouping, and the `reviews` field controls the reviewer list. Use `editor-in-chief-rotation` for the EiC period.
+2. Let the [render workflow](https://github.com/ropensci/software-review/blob/main/.github/workflows/main.yml) run on its daily schedule, or trigger it by pushing a change to `README.Rmd`, `README.es.Rmd`, or a script under `scripts/` on `main`.
 3. Confirm both `README.md` and `README.es.md` were committed with the expected names.
 
 ## Relevant code
@@ -21,7 +21,7 @@ Update the public Editor-in-Chief, editorial team, reviewer, or guest-editor lis
 ## Gotchas
 
 - The generated `README.md` files are outputs; editing them by hand is overwritten on the next render.
-- A value change to the [editor field](../concepts/editor-field.md) moves a person between the current-team and former-editor sections.
+- A value change to the [editor field](../concepts/editor-field.md) moves a person between the current-team, former-editor, and guest-editor sections.
 - The EiC is selected by today's date; a new period only takes effect inside its date window.
 
 ## Related

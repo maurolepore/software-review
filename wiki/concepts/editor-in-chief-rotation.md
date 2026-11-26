@@ -8,7 +8,7 @@ The `editor-in-chief-rotation` Airtable table holds dated periods with `period_s
 
 ## Why it matters
 
-The README's Editor-in-Chief sentence is computed, not hand-edited. The selected name is also excluded from the editorial-team list and used to de-duplicate the guest-editor list.
+The README's Editor-in-Chief sentence is computed, not hand-edited. The selected name is resolved to a GitHub handle through `reviewers-prod`.
 
 ## Where it lives
 

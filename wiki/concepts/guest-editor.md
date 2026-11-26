@@ -4,16 +4,16 @@ tags: [wiki, concept]
 ---
 ## Definition
 
-A guest editor is a person listed in the separate `guest-editors` Airtable table rather than in `reviewers-prod`.
+At this snapshot, a guest editor is a row in `reviewers-prod` whose `editor` field contains `Guest`. A `guest-editors` Airtable table is fetched into `at_guest` by [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R), but its rows are not used in the rendered output.
 
 ## Why it matters
 
-Guest editors are credited in the README, but names already present as current editors, emeritus editors, or the Editor-in-Chief are removed, and the placeholder `???` is excluded.
+Guest editors are credited in the README alongside the editorial team. The same `editor` field controls both lists: `Guest` rows are excluded from the team and included in the guest-editor section.
 
 ## Where it lives
 
-- [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R) fetches the table and applies the de-duplication.
-- [airtable-get-guest-editors.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-guest-editors.R) re-fetches the table and emits the linked list.
+- [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R) selects rows where `Guest` is in `editor`, sorts them by surname, and leaves the fetched `at_guest` table unused.
+- [airtable-get-guest-editors.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-guest-editors.R) emits the already-built `guest_editors` vector as a compact linked list.
 
 ## Related
 

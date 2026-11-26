@@ -4,17 +4,17 @@ tags: [wiki, module]
 ---
 ## Summary
 
-The `.github/` directory holds the submission forms, a funding link, and the workflow that keeps the generated READMEs in sync with Airtable.
+The `.github/` directory holds nine submission forms, a funding link, and the workflow that keeps the generated READMEs in sync with Airtable.
 
 ## Responsibilities
 
-- Offer ten issue templates for submissions, inquiries, feedback, and translated variants.
+- Offer nine issue templates for submissions, inquiries, feedback, and translated variants.
 - Render both READMEs and commit the results.
 - Point readers to project funding.
 
 ## Public API / entry points
 
-Issue templates are selected when a user opens a new issue. The [workflow](https://github.com/ropensci/software-review/blob/main/.github/workflows/main.yml) triggers on a push to `main` touching `README.Rmd` or itself, and on a daily cron schedule.
+Issue templates are selected when a user opens a new issue. The [workflow](https://github.com/ropensci/software-review/blob/main/.github/workflows/main.yml) triggers on a push to `main` touching `README.Rmd`, `README.es.Rmd`, `scripts/**`, or itself, and on a daily cron schedule.
 
 ## Key files
 

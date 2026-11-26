@@ -4,15 +4,15 @@ tags: [wiki, concept]
 ---
 ## Definition
 
-`editor` is a field on rows of the Airtable `reviewers-prod` table. A non-empty value marks that person as an editor; the value `Emeritus` marks a former editor.
+`editor` is a field on rows of the Airtable `reviewers-prod` table. A non-empty value marks that person for inclusion in one of the generated editor groups; `Emeritus` marks a former editor and `Guest` marks a guest editor.
 
 ## Why it matters
 
-It is the single input that decides who appears under "Editorial team" and who appears under "former editors" in the generated README. Changing a value therefore changes the public roster after the next [README render](../flows/readme-render.md), with no edit to this repository required.
+It is the single input that decides who appears under "Editorial team", "former editors", and "guest editors" in the generated README. Changing a value therefore moves a person between public sections after the next [README render](../flows/readme-render.md), with no edit to this repository required.
 
 ## Where it lives
 
-- [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R) tests `reviewers$editor` for non-null values, then splits `Emeritus` rows from the rest and removes the current Editor-in-Chief from both.
+- [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R) keeps rows whose `editor` value is non-null, non-NA, and does **not** contain `Guest` as the editorial team; it splits `Emeritus` rows into the former-editor set and selects rows containing `Guest` as guest editors.
 - [airtable-get-editors.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-editors.R) formats the current team.
 - [README.Rmd](https://github.com/ropensci/software-review/blob/main/README.Rmd) renders the result.
 

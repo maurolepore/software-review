@@ -4,7 +4,7 @@ tags: [wiki, architecture]
 ---
 ## Summary
 
-The README's Editor-in-Chief, editorial team, reviewer, former-editor, and guest-editor lists are **rendered from Airtable at build time**. The repo holds the rendering code; the people data lives in three Airtable tables. This is the path to inspect when an `editor` value changes in the reviewers database.
+The README's Editor-in-Chief, editorial team, reviewer, and guest-editor lists are **rendered from Airtable at build time**. The main rosters come from `reviewers-prod`; the rotation table supplies the current EiC. A separate `guest-editors` table is read by the scripts but is not used in the output at this snapshot. This is the path to inspect when an `editor` value changes in the reviewers database.
 
 ## Diagram
 
@@ -12,7 +12,7 @@ The README's Editor-in-Chief, editorial team, reviewer, former-editor, and guest
 flowchart LR
   reviewers[(reviewers-prod)] --> scripts[Airtable scripts]
   rotation[(editor-in-chief-rotation)] --> scripts
-  guests[(guest-editors)] --> scripts
+  guests[(guest-editors, read but unused)] --> scripts
   scripts --> rmd[README.Rmd and README.es.Rmd]
   rmd --> workflow[Render README workflow]
   workflow --> out[README.md and README.es.md]
@@ -27,8 +27,8 @@ flowchart LR
 
 ## Design decisions
 
-- One database row set drives both English and Spanish READMEs, so a roster edit appears in both after the next render.
-- Current and former editors are separated by the [editor field](../concepts/editor-field.md) value rather than by a second table; guest editors come from a separate table and are filtered against the main editor lists.
+- One database table drives the English and Spanish rosters: editor rows, emeritus rows, guest rows, and reviewers are all derived from `reviewers-prod` in [airtable-get-data.R](https://github.com/ropensci/software-review/blob/main/scripts/airtable-get-data.R).
+- The [editor field](../concepts/editor-field.md) is the discriminator: empty values are skipped, `Guest` marks guest editors, and `Emeritus` marks former editors.
 - The Editor-in-Chief is chosen by the date range in the [rotation table](../concepts/editor-in-chief-rotation.md), then cross-referenced to a GitHub handle in `reviewers-prod`.
 - Credentials are supplied to the workflow as repository secrets and read from environment variables; values never appear in the repo.
 
